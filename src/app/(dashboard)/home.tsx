@@ -29,9 +29,10 @@ const HomeScreen = () => {
           renderItem={({ item }) => (
             <FriendCard
               friend={item}
-              onPress={(f) =>
+              onPress={(f) => {
+                console.log("CARD PRESSED", f.id)
                 router.push({ pathname: "/friend/[id]", params: { id: f.id } })
-              }
+                }}
             />
           )}
           contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}

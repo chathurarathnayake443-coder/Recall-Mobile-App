@@ -2,12 +2,18 @@
 import { Tabs } from "expo-router"
 import { Pressable, View } from "react-native"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
+import { useState } from "react"
+import AddFriendModal from "@/components/AddFriendModal"
 
 const ACTIVE = "#99FF00"
 const INACTIVE = "#6b7280"
 
 const DashboardLayout = () => {
+
+    const [showAdd, setShowAdd] = useState(false)
+
   return (
+    <>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -53,7 +59,7 @@ const DashboardLayout = () => {
         options={{
           tabBarButton: (props) => (
             <Pressable
-              onPress={props.onPress}
+              onPress={() => setShowAdd(true)} 
               style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
             >
               <View
@@ -97,7 +103,9 @@ const DashboardLayout = () => {
             )
         }}
         />
+
     </Tabs>
+    <AddFriendModal visible={showAdd} onClose={() => setShowAdd(false)} /></>
   )
 }
 

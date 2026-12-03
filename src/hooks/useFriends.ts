@@ -19,7 +19,7 @@ export const useFriends = () => {
 
     const q = query(
       collection(db, "users", user.uid, "friends"),
-      orderBy("name")
+      orderBy("createdAt", "asc")
     )
 
    // to reload when i add new friend

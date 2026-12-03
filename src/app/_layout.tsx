@@ -1,7 +1,7 @@
 import "../global.css"
 import { AuthProvider } from "@/context/AuthContext"
 import { LoaderProvider } from "@/context/LoaderContext"
-import { Slot } from "expo-router"
+import { Stack } from "expo-router"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { StatusBar } from "expo-status-bar"
 import { ThemeProvider, DarkTheme } from "@react-navigation/native"
@@ -13,7 +13,12 @@ const RootLayout = () => {
       <AuthProvider>
         <SafeAreaView style={{ flex: 1, backgroundColor: "black" }}>
           <StatusBar style="light" />
-          <Slot />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: "#000" }
+            }}
+          />
         </SafeAreaView>
       </AuthProvider>
     </LoaderProvider>
