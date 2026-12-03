@@ -4,12 +4,15 @@ import { Pressable, View } from "react-native"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
 import { useState } from "react"
 import AddFriendModal from "@/components/AddFriendModal"
+import { useBirthdayNotifications } from "@/hooks/useBirthdayNotifications"
+import { useNotifications } from "@/hooks/useNotifications"
 
 const ACTIVE = "#99FF00"
 const INACTIVE = "#6b7280"
 
 const DashboardLayout = () => {
-
+    useBirthdayNotifications()
+    const { unread } = useNotifications()
     const [showAdd, setShowAdd] = useState(false)
 
   return (
@@ -91,18 +94,20 @@ const DashboardLayout = () => {
         }}
       />
 
-            <Tabs.Screen
-        name="notifications"
-        options={{
-            tabBarIcon: ({ color, size, focused }) => (
-            <MaterialIcons
-                name={focused ? "notifications" : "notifications-none"}
-                size={size + 2}
-                color={color}
+                <Tabs.Screen
+            name="notifications"
+            options={{
+                tabBarBadge: unread > 0 ? unread : undefined,
+                tabBarBadgeStyle: { backgroundColor: "#99FF00", color: "#000" },
+                tabBarIcon: ({ color, size, focused }) => (
+                <MaterialIcons
+                    name={focused ? "notifications" : "notifications-none"}
+                    size={size + 2}
+                    color={color}
+                />
+                )
+            }}
             />
-            )
-        }}
-        />
 
     </Tabs>
     <AddFriendModal visible={showAdd} onClose={() => setShowAdd(false)} /></>

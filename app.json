@@ -36,6 +36,7 @@
           "imageWidth": 76
         }
       ],
+      ["expo-notifications", { "color": "#99FF00" }],
       [
         "expo-image-picker",
         {
