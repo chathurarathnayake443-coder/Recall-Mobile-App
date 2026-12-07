@@ -6,11 +6,13 @@ import { SafeAreaView } from "react-native-safe-area-context"
 import { StatusBar } from "expo-status-bar"
 import { ThemeProvider, DarkTheme } from "@react-navigation/native"
 import { View } from "react-native"
+import { SettingsProvider } from "@/context/SettingsContext"
 
 const RootLayout = () => {
   return (
     <LoaderProvider>
       <AuthProvider>
+        <SettingsProvider>
         <SafeAreaView style={{ flex: 1, backgroundColor: "black" }}>
           <StatusBar style="light" />
           <Stack
@@ -20,6 +22,7 @@ const RootLayout = () => {
             }}
           />
         </SafeAreaView>
+        </SettingsProvider>
       </AuthProvider>
     </LoaderProvider>
   )
