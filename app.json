@@ -13,6 +13,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.csr.recall",
       "backgroundColor": "#000000",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -36,7 +37,13 @@
           "imageWidth": 76
         }
       ],
-      ["expo-notifications", { "color": "#99FF00" }],
+      ["expo-audio", { "microphonePermission": "Recall uses the microphone so you can search your friends by voice." }],
+      [
+        "expo-notifications",
+        {
+          "color": "#99FF00"
+        }
+      ],
       [
         "expo-image-picker",
         {
