@@ -15,11 +15,6 @@
     "android": {
       "package": "com.csr.recall",
       "backgroundColor": "#000000",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
-      },
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -37,7 +32,12 @@
           "imageWidth": 76
         }
       ],
-      ["expo-audio", { "microphonePermission": "Recall uses the microphone so you can search your friends by voice." }],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Recall uses the microphone so you can search your friends by voice."
+        }
+      ],
       [
         "expo-notifications",
         {
@@ -51,11 +51,15 @@
           "cameraPermission": "Recall needs the camera so you can take a picture of a friend."
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+      "install": {
+      "exclude": ["expo", "expo-router", "expo-status-bar", "react-native", "react-native-screens", "@expo/ui"]
     }
   }
 }
