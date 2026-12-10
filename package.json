@@ -54,5 +54,17 @@
     "web": "expo start --web",
     "lint": "expo lint"
   },
-  "private": true
+  "private": true,
+    "expo": {
+    "install": {
+      "exclude": [
+        "expo",
+        "expo-router",
+        "expo-status-bar",
+        "react-native",
+        "react-native-screens",
+        "@expo/ui"
+      ]
+    }
+  }
 }
